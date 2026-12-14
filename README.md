@@ -4,7 +4,7 @@
 
 [中文说明 (README_ZH.md)](README_ZH.md) · [Architecture & Debugging Guide](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md)
 
-> **License:** [PolyForm Noncommercial 1.0.0](LICENSE) — free for personal, educational, and other noncommercial use. Commercial use requires a separate license.
+> **License:** [PolyForm Noncommercial 1.0.0](LICENSE.md) — free for personal, educational, and other noncommercial use. Commercial use requires a separate license.
 
 `pybound` statically parses your Python codebase with the standard library (`ast` + `tomllib`), builds the full module dependency graph, detects circular imports, enforces layered architecture boundaries, guards private modules, verifies third-party imports against `pyproject.toml`, and exports reports in **Text**, **JSON**, **SARIF 2.1.0**, **Mermaid**, **Graphviz DOT**, and **ASCII**.
 
@@ -167,7 +167,7 @@ This runs unit tests for every subsystem, end-to-end CLI tests, and the self-arc
 
 ## License
 
-Copyright 2026 yuannuo233. Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+Copyright 2026 yuannuo233. Licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
 
 - **Free for noncommercial use** — personal study, hobby projects, research, and use by schools, charities, and public institutions.
 - **Commercial use is not permitted** without a separate license from the author; to discuss one, please open an issue.

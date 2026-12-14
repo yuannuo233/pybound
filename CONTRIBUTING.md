@@ -4,7 +4,7 @@ Thanks for your interest in contributing to **pybound**. The project aims to sta
 
 ## Licensing of Contributions
 
-pybound is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE), which permits noncommercial use only. By opening a pull request, you agree that your contributions will be licensed under those same terms — so only submit work you have the right to license this way.
+pybound is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md), which permits noncommercial use only. By opening a pull request, you agree that your contributions will be licensed under those same terms — so only submit work you have the right to license this way.
 
 ## Design Principles
 

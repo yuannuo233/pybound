@@ -103,7 +103,7 @@ python -m unittest discover -s tests -t . -v
 
 ## 许可证（可以免费用，但不能用于商业用途）
 
-版权所有 © 2026 yuannuo233，采用 [PolyForm Noncommercial License 1.0.0](LICENSE)。
+版权所有 © 2026 yuannuo233，采用 [PolyForm Noncommercial License 1.0.0](LICENSE.md)。
 
 用大白话说：
 
