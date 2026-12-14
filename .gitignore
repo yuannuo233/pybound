@@ -1,0 +1,38 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDEs and editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# pybound analysis outputs
+.pybound/
+*.report.json
+*.sarif.json
+sarif-report.sarif
+trace.log
+
+# Tool caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/

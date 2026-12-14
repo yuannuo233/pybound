@@ -1,0 +1,96 @@
+# pybound's own architecture rules — verified with `pybound check .`.
+source_roots = ["src"]
+
+# Strict top-down layering: lower packages must never import higher ones.
+[[layers]]
+name = "pybound-layers"
+container = "pybound"
+layers = [
+    "__main__",  # `python -m pybound`
+    "cli",       # argument parsing and command dispatch
+    "engine",    # pipeline orchestration
+    "rules",     # architecture rules over the dependency graph
+    "reporters", # output formatters
+    "config",    # configuration schema, loading, validation
+    "scanner",   # filesystem discovery and AST import extraction
+    "graph",     # graph construction, cycle detection, metrics
+    "models",    # immutable data models
+    "trace",     # stage tracing
+    "errors",    # error codes and exception hierarchy
+]
+
+# Peer isolation: independent subsystems must not reach into one another.
+[[forbid]]
+name = "cli-uses-engine-not-scanner"
+source = "pybound.cli.*"
+target = "pybound.scanner.*"
+reason = "CLI commands must go through pybound.engine, not call the scanner directly."
+
+[[forbid]]
+name = "cli-uses-engine-not-rules"
+source = "pybound.cli.*"
+target = "pybound.rules.*"
+reason = "CLI commands must go through pybound.engine, not invoke rules directly."
+
+[[forbid]]
+name = "engine-no-reporters"
+source = "pybound.engine.*"
+target = "pybound.reporters.*"
+reason = "The analysis engine produces immutable data; rendering belongs to the CLI."
+
+[[forbid]]
+name = "reporters-no-config"
+source = "pybound.reporters.*"
+target = "pybound.config.*"
+reason = "Reporters only format models and errors."
+
+[[forbid]]
+name = "reporters-no-scanner"
+source = "pybound.reporters.*"
+target = "pybound.scanner.*"
+reason = "Reporters only format models and errors."
+
+[[forbid]]
+name = "reporters-no-graph"
+source = "pybound.reporters.*"
+target = "pybound.graph.*"
+reason = "Reporters only format models and errors."
+
+[[forbid]]
+name = "rules-no-reporters"
+source = "pybound.rules.*"
+target = "pybound.reporters.*"
+reason = "Rules evaluate domain models and never format output."
+
+[[forbid]]
+name = "rules-no-scanner"
+source = "pybound.rules.*"
+target = "pybound.scanner.*"
+reason = "Rules inspect the dependency graph, not the filesystem."
+
+[[forbid]]
+name = "rules-no-graph-algorithms"
+source = "pybound.rules.*"
+target = "pybound.graph.*"
+reason = "Cycles are computed once in the engine and passed via RuleContext."
+
+[[forbid]]
+name = "config-no-graph"
+source = "pybound.config.*"
+target = "pybound.graph.*"
+reason = "Configuration is loaded and validated before any graph exists."
+
+[[forbid]]
+name = "scanner-no-graph"
+source = "pybound.scanner.*"
+target = "pybound.graph.*"
+reason = "The scanner only produces ModuleInfo and ImportRef records."
+
+[cycles]
+enabled = true
+
+[private]
+enabled = true
+
+[declared_deps]
+enabled = true

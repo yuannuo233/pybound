@@ -1,0 +1,33 @@
+# pybound configuration for the sample demo application.
+#
+# Layers run from highest (entry) to lowest (foundation): api -> service ->
+# domain. Lower layers must never import higher layers.
+
+[[layers]]
+name = "sample-app-layers"
+container = "sample_app"
+layers = ["api", "service", "domain"]
+strict = false
+severity = "error"
+
+# Example forbidden edge: the domain layer must never reach back into api.
+
+[[forbid]]
+name = "domain-must-not-import-api"
+source = "sample_app.domain.*"
+target = "sample_app.api.*"
+reason = "domain is the foundation layer and must not depend on routing."
+severity = "error"
+
+[cycles]
+enabled = true
+severity = "error"
+
+[private]
+enabled = true
+severity = "error"
+
+[declared_deps]
+enabled = true
+pyproject_path = "pyproject.toml"
+severity = "warning"

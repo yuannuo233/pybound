@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Test (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit & integration tests (zero external deps)
+        run: python -m unittest discover -s tests -t . -v
+
+      - name: Validate own configuration with doctor
+        run: PYTHONPATH=src python -m pybound doctor .
+
+      - name: Dogfood architecture rules against pybound itself
+        run: PYTHONPATH=src python -m pybound check . --no-color --trace
+
+      - name: Smoke-test SARIF generation on sample_app
+        run: |
+          PYTHONPATH=src python - <<'PY'
+          import io, json
+          from pybound.cli import main
+
+          out, err = io.StringIO(), io.StringIO()
+          code = main(["check", "examples/sample_app", "--format", "sarif"], out=out, err=err)
+          assert code == 1, f"expected sample_app violations (exit 1), got {code}"
+          payload = json.loads(out.getvalue())
+          assert payload["version"] == "2.1.0"
+          results = payload["runs"][0]["results"]
+          assert {r["ruleId"] for r in results} == {"R001", "R003", "R004", "R005"}
+          print(f"SARIF smoke check passed ({len(results)} results)")
+          PY
